@@ -7,6 +7,7 @@ import (
 	"os/signal"
 	"strings"
 	"syscall"
+	"time"
 
 	"github.com/spf13/cobra"
 
@@ -25,7 +26,7 @@ func main() {
 		Short: "Mount vkfs as a local filesystem for Claude tools",
 	}
 
-	root.AddCommand(mountCmd(), ingestCmd(), searchCmd(), grepCmd())
+	root.AddCommand(initCmd(), mountCmd(), ingestCmd(), searchCmd(), grepCmd())
 
 	if err := root.Execute(); err != nil {
 		os.Exit(1)
@@ -106,6 +107,57 @@ func newVectorStore(cfg *config.Config, dimension int) (vfs.VectorStore, error) 
 		})
 	default:
 		return nil, fmt.Errorf("unsupported vectorstore backend: %s (supported: sqlite, zilliz)", cfg.VectorStore.Backend)
+	}
+}
+
+// initCmd initialises the vkfs database by creating an empty PathTree.
+func initCmd() *cobra.Command {
+	return &cobra.Command{
+		Use:   "init",
+		Short: "Initialise vkfs database (create root PathTree)",
+		Args:  cobra.NoArgs,
+		RunE: func(cmd *cobra.Command, args []string) error {
+			cfg, err := config.LoadDefault()
+			if err != nil {
+				return fmt.Errorf("load config: %w", err)
+			}
+
+			embedder, err := newEmbedder(cfg)
+			if err != nil {
+				return fmt.Errorf("create embedder: %w", err)
+			}
+
+			store, err := newVectorStore(cfg, embedder.Dimension())
+			if err != nil {
+				return fmt.Errorf("create vector store: %w", err)
+			}
+
+			tree := vfs.PathTree{
+				Nodes: map[string]vfs.VirtualNode{
+					"/": {
+						Path:      "/",
+						Name:      "/",
+						IsDir:     true,
+						Size:      0,
+						ModTime:   time.Now(),
+						VisibleTo: []string{"*"},
+						Metadata:  make(map[string]string),
+					},
+				},
+				Version: "1.0",
+				Metadata: map[string]string{
+					"created_at": time.Now().Format(time.RFC3339),
+				},
+			}
+
+			ctx := context.Background()
+			if err := store.UpsertPathTree(ctx, tree); err != nil {
+				return fmt.Errorf("upsert PathTree: %w", err)
+			}
+
+			fmt.Println("vkfs initialised successfully")
+			return nil
+		},
 	}
 }
 
