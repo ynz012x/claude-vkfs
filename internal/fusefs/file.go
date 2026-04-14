@@ -8,7 +8,7 @@ import (
 	"github.com/hanwen/go-fuse/v2/fs"
 	"github.com/hanwen/go-fuse/v2/fuse"
 
-	"github.com/cockcrow/claude-vkfs/internal/vkfsadapter"
+	"github.com/ynz012x/claude-vkfs/internal/vkfsadapter"
 )
 
 // VKFSFile is a FUSE file node backed by a vkfs chunk sequence.

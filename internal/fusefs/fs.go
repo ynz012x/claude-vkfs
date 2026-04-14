@@ -8,7 +8,7 @@ import (
 	"github.com/hanwen/go-fuse/v2/fs"
 	"github.com/hanwen/go-fuse/v2/fuse"
 
-	"github.com/cockcrow/claude-vkfs/internal/vkfsadapter"
+	"github.com/ynz012x/claude-vkfs/internal/vkfsadapter"
 )
 
 // Root is the FUSE filesystem root node (maps to vkfs "/").

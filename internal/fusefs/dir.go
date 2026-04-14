@@ -7,7 +7,7 @@ import (
 	"github.com/hanwen/go-fuse/v2/fs"
 	"github.com/hanwen/go-fuse/v2/fuse"
 
-	"github.com/cockcrow/claude-vkfs/internal/vkfsadapter"
+	"github.com/ynz012x/claude-vkfs/internal/vkfsadapter"
 )
 
 // VKFSDir is a FUSE directory node backed by a vkfs virtual directory.

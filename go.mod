@@ -1,13 +1,14 @@
-module github.com/cockcrow/claude-vkfs
+module github.com/ynz012x/claude-vkfs
 
 go 1.26.1
 
-replace github.com/ZeroZ-lab/vkfs => /Users/cockcrow/Documents/git/github/vkfs
+replace github.com/ZeroZ-lab/vkfs => github.com/ZeroZ-lab/vkfs v0.0.0-20260408064823-bc42726c67bf
 
 require (
-	github.com/ZeroZ-lab/vkfs v0.0.0-00010101000000-000000000000
+	github.com/ZeroZ-lab/vkfs v0.0.0-20260408064823-bc42726c67bf
 	github.com/hanwen/go-fuse/v2 v2.9.0
 	github.com/spf13/cobra v1.10.2
+	gopkg.in/yaml.v3 v3.0.1
 )
 
 require (
@@ -41,7 +42,6 @@ require (
 	google.golang.org/genproto v0.0.0-20220503193339-ba3ae3f07e29 // indirect
 	google.golang.org/grpc v1.48.0 // indirect
 	google.golang.org/protobuf v1.33.0 // indirect
-	gopkg.in/yaml.v3 v3.0.1 // indirect
 	modernc.org/libc v1.70.0 // indirect
 	modernc.org/mathutil v1.7.1 // indirect
 	modernc.org/memory v1.11.0 // indirect

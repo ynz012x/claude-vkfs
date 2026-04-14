@@ -14,9 +14,9 @@ import (
 	"github.com/ZeroZ-lab/vkfs/pkg/vectorstore"
 	"github.com/ZeroZ-lab/vkfs/pkg/vfs"
 
-	"github.com/cockcrow/claude-vkfs/internal/config"
-	"github.com/cockcrow/claude-vkfs/internal/fusefs"
-	"github.com/cockcrow/claude-vkfs/internal/vkfsadapter"
+	"github.com/ynz012x/claude-vkfs/internal/config"
+	"github.com/ynz012x/claude-vkfs/internal/fusefs"
+	"github.com/ynz012x/claude-vkfs/internal/vkfsadapter"
 )
 
 func main() {
