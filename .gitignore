@@ -36,3 +36,6 @@ go.work.sum
 
 # Claude
 .claude/
+
+# Build output
+bin/

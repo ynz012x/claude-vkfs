@@ -18,14 +18,14 @@ mkdir -p ~/.vkfs
 cp config.yaml.example ~/.vkfs/config.yaml
 
 # 2. Build the binary
-go build -o claude-vkfs ./cmd/claude-vkfs
+make build
 
 # 3. Ingest documents (first run initialises the DB)
-./claude-vkfs ingest /path/to/your/docs /docs
+./bin/claude-vkfs ingest /path/to/your/docs /docs
 
 # 4. Mount
 mkdir -p ~/vkfs-mount
-./claude-vkfs mount ~/vkfs-mount
+./bin/claude-vkfs mount ~/vkfs-mount
 ```
 
 ## CLI commands
@@ -52,7 +52,14 @@ Bash: cat ~/vkfs-mount/docs/readme.md
 Semantic search (not available via file ops) uses the CLI:
 
 ```
-./claude-vkfs search "how does chunking work" -k 5
+./bin/claude-vkfs search "how does chunking work" -k 5
+```
+
+## Build
+
+```bash
+make build   # outputs to bin/claude-vkfs
+make clean   # removes bin/
 ```
 
 ## Architecture
