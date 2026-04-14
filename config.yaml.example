@@ -1,0 +1,11 @@
+vectorstore:
+  backend: sqlite
+  sqlite:
+    path: ~/.vkfs/vkfs.db
+
+embedding:
+  provider: ollama
+  ollama:
+    base_url: http://localhost:11434
+    model: qwen3-embedding:0.6b
+    dimension: 1024
